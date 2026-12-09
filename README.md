@@ -1,6 +1,6 @@
 # Movie Rating System (Python & Oracle Database)
 
-A console-based movie management and rating application built with **Python** and **Oracle Database** as part of the **IBDA** mini-project at **École Nationale de l'Intelligence Artificielle et du Digital (ENSIAD), Berkane** (Academic Year 2026/2027, supervised by Pr. Houda Benhar).
+A console-based movie management and rating application built with **Python** and **Oracle Database**.
 
 ## Overview
 
