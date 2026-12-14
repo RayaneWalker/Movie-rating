@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env_name/
+ENV/
+
+# Environment variables & secrets (good practice even if you don't use one yet)
+.env
+.env.*
+!.env.example
+
+# Distribution / packaging / build folders
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & linter caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# VS Code local settings (keep .vscode/settings.json if shared with a team)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# OS files
+.DS_Store
+Thumbs.db
