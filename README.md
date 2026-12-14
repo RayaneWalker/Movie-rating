@@ -30,11 +30,11 @@ Based on the conceptual model (`FILM`, `GENRE`, `UTILISATEUR`, `NOTE`, and assoc
 ```text
 .
 ├── sql/
-│   ├── schema_and_seed.sql    # DDL table/constraint definitions & test dataset
-│   └── queries.sql            # Key SQL queries (search, joins, ranking)
+│   ├── 
+│   └── 
 ├── src/
-│   └── main.py                # Modular Python CLI application using `oracledb`
+│   └── 
 ├── docs/
-│   └── report.md              # Short project report & SQL summary
-├── screenshots/               # Console execution screenshots
+│   └── 
+├── screenshots/         
 └── README.md
