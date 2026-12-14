@@ -1,0 +1,9 @@
+FILM (id_film, titre, annee_sortie, ...)
+
+GENRE (id_genre, libelle_genre)
+
+UTILISATEUR (id_utilisateur, nom_utilisateur, email)
+
+NOTE (id_note, valeur_note, commentaire, date_publication, #id_film, #id_utilisateur)
+
+APPARTIENT (#id_film, #id_genre)

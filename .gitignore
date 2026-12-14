@@ -1,0 +1,40 @@
+# PyCharm project files
+.idea/
+*.iml
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.conda/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Oracle client / wallets / local DB files
+*.wallet
+cwallet.sso
+tnsnames.ora
+sqlnet.ora
+*.db
+*.sqlite3
+
+# Distribution / build / test artifacts
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS files
+.DS_Store
+Thumbs.db
