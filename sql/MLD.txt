@@ -1,9 +1,34 @@
-FILM (id_film, titre, annee_sortie, ...)
+================================================================================
+MODELE LOGIQUE DE DONNEES (MLD) - Movie Rating System
+================================================================================
+
+Regles de passage MCD -> MLD appliquees :
+- Chaque entite devient une table avec sa cle primaire (soulignee / PK).
+- Les associations (1,1) - (0,N) migrent la cle primaire du cote (0,N) comme
+  cle etrangere (#FK) dans la table du cote (1,1).
+- L'association (0,N) - (0,N) devient une table associative dont la cle primaire
+  composee reunit les cles etrangeres des deux entites.
+
+Schemas relationnels :
+----------------------
+FILM (id_film, titre, annee_sortie)
+  - PK : id_film
 
 GENRE (id_genre, libelle_genre)
+  - PK : id_genre
+  - UNIQUE : libelle_genre
 
 UTILISATEUR (id_utilisateur, nom_utilisateur, email)
+  - PK : id_utilisateur
+  - UNIQUE : email
 
 NOTE (id_note, valeur_note, commentaire, date_publication, #id_film, #id_utilisateur)
+  - PK : id_note
+  - FK : id_film -> FILM(id_film)
+  - FK : id_utilisateur -> UTILISATEUR(id_utilisateur)
+  - CHECK : valeur_note BETWEEN 1 AND 5
 
 APPARTIENT (#id_film, #id_genre)
+  - PK : (id_film, id_genre)
+  - FK : id_film -> FILM(id_film)
+  - FK : id_genre -> GENRE(id_genre)

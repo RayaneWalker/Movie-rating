@@ -1,95 +1,39 @@
-CREATE TABLE FILM (
-    id_film INT PRIMARY KEY,
-    titre VARCHAR(255) NOT NULL,
-    annee_sortie INT
-);
+================================================================================
+MODELE CONCEPTUEL DE DONNEES (MCD) - Movie Rating System
+================================================================================
 
-CREATE TABLE GENRE (
-    id_genre INT PRIMARY KEY,
-    libelle_genre VARCHAR(100) NOT NULL
-);
+Entites :
+---------
+1. FILM
+   - id_film (identifiant)
+   - titre
+   - annee_sortie
 
-CREATE TABLE UTILISATEUR (
-    id_utilisateur INT PRIMARY KEY,
-    nom_utilisateur VARCHAR(100) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE
-);
+2. GENRE
+   - id_genre (identifiant)
+   - libelle_genre
 
-CREATE TABLE NOTE (
-    id_note INT PRIMARY KEY,
-    valeur_note DECIMAL(4,2) NOT NULL,
-    commentaire CLOB,
-    date_publication DATE NOT NULL,
-    id_film INT NOT NULL,
-    id_utilisateur INT NOT NULL,
-    CONSTRAINT fk_note_film FOREIGN KEY (id_film) REFERENCES FILM(id_film),
-    CONSTRAINT fk_note_utilisateur FOREIGN KEY (id_utilisateur) REFERENCES UTILISATEUR(id_utilisateur)
-);
+3. UTILISATEUR
+   - id_utilisateur (identifiant)
+   - nom_utilisateur
+   - email
 
-CREATE TABLE APPARTIENT (
-    id_film INT NOT NULL,
-    id_genre INT NOT NULL,
-    PRIMARY KEY (id_film, id_genre),
-    CONSTRAINT fk_appartient_film FOREIGN KEY (id_film) REFERENCES FILM(id_film),
-    CONSTRAINT fk_appartient_genre FOREIGN KEY (id_genre) REFERENCES GENRE(id_genre)
-);
+4. NOTE
+   - id_note (identifiant)
+   - valeur_note
+   - commentaire
+   - date_publication
 
-# Test data :
+Associations et cardinalites :
+------------------------------
+- APPARTIENT : relie FILM (0,N) et GENRE (0,N)
+  Un film peut appartenir a plusieurs genres (ou aucun) ; un genre peut qualifier
+  plusieurs films.
 
--- 1. GENRES
-INSERT INTO GENRE (id_genre, libelle_genre) VALUES (1, 'Science-Fiction');
-INSERT INTO GENRE (id_genre, libelle_genre) VALUES (2, 'Drame');
-INSERT INTO GENRE (id_genre, libelle_genre) VALUES (3, 'Action');
-INSERT INTO GENRE (id_genre, libelle_genre) VALUES (4, 'Thriller');
-INSERT INTO GENRE (id_genre, libelle_genre) VALUES (5, 'Aventure');
+- CONCERNE : relie FILM (0,N) et NOTE (1,1)
+  Un film peut recevoir zero ou plusieurs notes ; chaque note concerne un et un
+  seul film.
 
--- 2. FILMS
-INSERT INTO FILM (id_film, titre, annee_sortie) VALUES (1, 'Inception', 2010);
-INSERT INTO FILM (id_film, titre, annee_sortie) VALUES (2, 'Titanic', 1997);
-INSERT INTO FILM (id_film, titre, annee_sortie) VALUES (3, 'Interstellar', 2014);
-INSERT INTO FILM (id_film, titre, annee_sortie) VALUES (4, 'The Dark Knight', 2008);
-INSERT INTO FILM (id_film, titre, annee_sortie) VALUES (5, 'Parasite', 2019);
-
--- 3. UTILISATEURS
-INSERT INTO UTILISATEUR (id_utilisateur, nom_utilisateur, email) VALUES (1, 'Alice', 'alice@example.com');
-INSERT INTO UTILISATEUR (id_utilisateur, nom_utilisateur, email) VALUES (2, 'Bob', 'bob@example.com');
-INSERT INTO UTILISATEUR (id_utilisateur, nom_utilisateur, email) VALUES (3, 'Mohamed', 'mohamed@example.com');
-INSERT INTO UTILISATEUR (id_utilisateur, nom_utilisateur, email) VALUES (4, 'Sara', 'sara@example.com');
-
--- 4. APPARTIENT (Film <-> Genre)
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (1, 1); -- Inception -> Sci-Fi
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (1, 3); -- Inception -> Action
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (1, 4); -- Inception -> Thriller
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (2, 2); -- Titanic -> Drame
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (2, 5); -- Titanic -> Aventure
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (3, 1); -- Interstellar -> Sci-Fi
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (3, 2); -- Interstellar -> Drame
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (3, 5); -- Interstellar -> Aventure
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (4, 3); -- The Dark Knight -> Action
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (4, 4); -- The Dark Knight -> Thriller
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (5, 2); -- Parasite -> Drame
-INSERT INTO APPARTIENT (id_film, id_genre) VALUES (5, 4); -- Parasite -> Thriller
-
--- 5. NOTES (1 to 5 scale; includes a NULL comment to test optional comments)
-INSERT INTO NOTE (id_note, valeur_note, commentaire, date_publication, id_film, id_utilisateur)
-VALUES (1, 5.00, 'Excellent film!', DATE '2026-11-10', 1, 1);
-
-INSERT INTO NOTE (id_note, valeur_note, commentaire, date_publication, id_film, id_utilisateur)
-VALUES (2, 4.50, 'Tres bon concept et mise en scene.', DATE '2026-11-11', 1, 2);
-
-INSERT INTO NOTE (id_note, valeur_note, commentaire, date_publication, id_film, id_utilisateur)
-VALUES (3, 4.00, NULL, DATE '2026-11-12', 2, 3);
-
-INSERT INTO NOTE (id_note, valeur_note, commentaire, date_publication, id_film, id_utilisateur)
-VALUES (4, 5.00, 'Chef-doeuvre visuel et emotionnel.', DATE '2026-11-15', 3, 1);
-
-INSERT INTO NOTE (id_note, valeur_note, commentaire, date_publication, id_film, id_utilisateur)
-VALUES (5, 4.50, 'Bandes originales incroyables.', DATE '2026-11-18', 3, 4);
-
-INSERT INTO NOTE (id_note, valeur_note, commentaire, date_publication, id_film, id_utilisateur)
-VALUES (6, 5.00, 'Tension constante du debut a la fin.', DATE '2026-11-20', 4, 2);
-
-INSERT INTO NOTE (id_note, valeur_note, commentaire, date_publication, id_film, id_utilisateur)
-VALUES (7, 4.00, 'Critique sociale tres intelligente.', DATE '2026-12-01', 5, 3);
-
-COMMIT;
+- EMET : relie UTILISATEUR (0,N) et NOTE (1,1)
+  Un utilisateur peut emettre zero ou plusieurs notes ; chaque note est emise
+  par un et un seul utilisateur.
